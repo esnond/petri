@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="assets/style.css?v=9">
+<style>:root{--paper:#f7f8f0;--card:#fffefa;--ink:#2f3b2f;--mute:#6b7565;--crayon:#5f7a5f;--hl:#e9efdf;--line:#d5ddc8}
+header .worm{position:absolute}</style>
+<title>petri: маленький движок червя</title>
+<meta name="description" content="движок симуляции коннектома C. elegans на c99: 279 нейронов, детерминированный реплей, ноль зависимостей.">
+
+</head>
+<body>
+
+<header class="center">
+  <div class="wrap">
+    <svg class="worm" viewBox="0 0 150 90" role="img" aria-label="червяк, нарисованный от руки">
+      <path d="M8 62 Q 26 30 48 52 T 92 50 Q 112 44 118 28 Q 124 16 136 24"
+        fill="none" stroke="#5f7a5f" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 0"/>
+      <circle cx="136" cy="26" r="2.6" fill="#2f3b2f"/>
+      <path d="M30 74 q 8 5 16 0" fill="none" stroke="#5f7a5f" stroke-width="2.4"/>
+    </svg>
+    <img src="assets/mascot.jpg" alt="волк-каштан гостит на странице движка" style="position:absolute;left:14px;top:44px;width:128px;padding:8px" class="sk rot-l">
+    <h1>petri<small>движок нервной системы червя: c99, ноль зависимостей, реплей бит в бит</small></h1>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>шесть фактов вместо маркетинга</h2>
+    <p style="display:flex;gap:14px;align-items:center;margin-top:-6px"><img src="assets/wolf/happy.jpg" alt="довольный волк" style="width:72px;border-radius:10px;padding:4px" class="sk sk2">движок не продаёт себя, он просто работает и пишет журнал. а волк снизу слева пришёл из главного проекта и остался смотреть.</p>
+    <div class="grid">
+      <div class="fact sk rot-l"><b>279</b><small>нейронов, проводка варшней 2011, загружается из csv</small></div>
+      <div class="fact sk sk2 rot-r"><b>0</b><small>внешних библиотек: только стандартная библиотека c</small></div>
+      <div class="fact sk rot-r"><b>1.25 мс</b><small>на тик модельного времени на обычном процессоре</small></div>
+      <div class="fact sk sk2 rot-l"><b>бит в бит</b><small>одинаковый журнал при одинаковой затравке, проверено гейтом</small></div>
+      <div class="fact sk rot-l"><b>v2</b><small>бегущая волна в коридорах: 10 сидов по 300 с, ветка v2-release</small></div>
+      <div class="fact sk sk2 rot-r"><b>3</b><small>проекта уже встраивают: proteus, helix и python по ctypes</small></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>v2: бегущая волна в коридорах</h2>
+    <p>10 сидов, 300 с, коннектом варшней, drag anisotropy 20 (агаровая полоса). волна бегущая, node 0.398, бегущих окон 100%.</p>
+    <table style="width:100%;border-collapse:collapse;font-size:15px">
+      <tr><th align="left">канал</th><th align="left">значение</th><th align="left">коридор</th><th align="left">итог</th></tr>
+      <tr><td>чистый ход</td><td>0.257 +/- 0.001 мм/с</td><td>0.15..0.30</td><td>проходит</td></tr>
+      <tr><td>амплитуда изгиба</td><td>2.070 +/- 0.001 1/мм</td><td>2..4</td><td>проходит</td></tr>
+      <tr><td>период</td><td>0.921 +/- 0.001 с (1.09 гц)</td><td>0.7..1.5</td><td>проходит</td></tr>
+      <tr><td>абляция AVB</td><td>0.076 +/- 0.001x</td><td>ниже 1.0</td><td>10/10</td></tr>
+      <tr><td>волновой гейт</td><td>node 0.398, traveling 1.000</td><td>node выше 0.35</td><td>проходит</td></tr>
+      <tr><td>длина волны</td><td>0.95 длины тела</td><td>0.65..1.5</td><td>проходит</td></tr>
+      <tr><td>периметр</td><td>0.603</td><td>диагностика</td><td>открыто</td></tr>
+    </table>
+    <p style="margin-top:12px"><img src="assets/v2_gates.png" alt="каналы против коридоров" style="width:100%;border-radius:8px"></p>
+    <h2 style="margin-top:34px">как для пятилетнего</h2>
+    <ul>
+      <li>это червяк в компьютере: 302 нейрона и 24 кубика тела, как у настоящего.</li>
+      <li>нейроны соединены так, как у живого червя (снято с электронного микроскопа).</li>
+      <li>ничего не запрограммировано: нет команды "ползи вперёд". мышцы гнут тело, изгиб чувствуют нейроны, нейроны тянут мышцы дальше, получается волна.</li>
+      <li>мы меряем скорость, изгиб, период и сравниваем с живым червём.</li>
+      <li>совпало: скорость, амплитуда, период, реакция на удаление нейрона. не совпало: длина волны и вспышка командных нейронов на развороте.</li>
+      <li>это не провал, а честный ответ: вот что модель держит, а вот что нет.</li>
+    </ul>
+    <h2 style="margin-top:34px">что говорит живой червь</h2>
+    <p>две внешние проверки: база поведения open worm movement database (5 записей, tierpsy) и кальциевые записи kato 2015 (wt_nostim, 4 сессии). расхождения записаны, не спрятаны.</p>
+    <table style="width:100%;border-collapse:collapse;font-size:15px">
+      <tr><th align="left">величина</th><th align="left">червь</th><th align="left">модель</th><th align="left">итог</th></tr>
+      <tr><td>скорость</td><td>0.13..0.24 мм/с</td><td>0.257 мм/с</td><td>совпадает</td></tr>
+      <tr><td>длина волны</td><td>0.59..0.62 длины тела, 3 изгиба</td><td>0.95, 2 изгиба</td><td>расхождение 1.5x</td></tr>
+      <tr><td>командная последовательность на реверсе</td><td>ava +0.407, aib +0.141, avb −0.077</td><td>+0.002, +0.002, +0.001</td><td>расхождение</td></tr>
+    </table>
+    <p style="display:flex;gap:10px;flex-wrap:wrap">
+      <img src="assets/v2_wavelength.png" alt="длина волны: червь против модели" style="width:49%;border-radius:8px">
+      <img src="assets/v2_kato.png" alt="командная последовательность на реверсе" style="width:49%;border-radius:8px">
+    </p>
+    <p>оба расхождения пережили 16 рычагов параметров и 5 классов механизмов: усиление, скорость изменения изгиба, жёсткость, порог защёлки, волна торможения. отрицательный реестр в docs/hypotheses.md, вопросы к авторам в docs/open_questions.md.</p>
+    <h2 style="margin-top:34px">коннектом как резервуар и квантование</h2>
+    <p>soma: tui-редактор генома (c99, без зависимостей), квантование int4/int8/ternary, запуск petri на отредактированном геноме. первый результат отрицательный: проводка не даёт памяти больше, чем у перемешанной.</p>
+    <p><img src="assets/v2_capacity.png" alt="ёмкость коннектома против контролей" style="width:70%;border-radius:8px"></p>
+    <p>открыто и записано: червь остаётся у стенки (периметр 0.603), модуляторы заморожены на базовом уровне, поле-контраст это допущение, порог защёлки разный для разных коннектомов. история метрик в docs/errata.md, девять записей.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>запуск и встраивание</h2>
+    <pre>git clone https://github.com/esnond/petri && cd petri
+make && ./petri --seed 42 --seconds 60 --journal party.csv
+
+# питон прямо поверх собранной библиотеки:
+import ctypes
+lib = ctypes.cdll.LoadLibrary("./libpetri.so")</pre>
+    <ul>
+      <li><b>журнал это контракт:</b> каждая партия пишет csv по 10 мс модельного времени; по нему воспроизводится всё, включая графики.</li>
+      <li><b>вендоринг вербатим:</b> проекты копируют движок каталогом и фиксируют хэши, как helix в VENDORED.md; merges upstream идут вручную и осознанно.</li>
+      <li><b>документация:</b> methods, defects, errata, validation и атлас экспериментов лежат в docs/, руководство для автора отдельно.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="sk sk2 rot-l" style="display:inline-block;padding:12px 20px">
+      червяк сверху нарисован от руки и смотрит на вас с пониманием · <a href="https://github.com/esnond/petri">github.com/esnond/petri</a> · <a href="https://esnond.github.io/proteus/">главный проект на волке</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=6" defer></script>
+</body>
+</html>
