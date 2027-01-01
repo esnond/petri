@@ -199,16 +199,7 @@ static void force_balance(body_t* b, const float* lx, const float* ly, float dt)
     float rhs[3] = {0};
     float det;
     const float c_t = DRAG_T;
-    float ratio = DRAG_RATIO;
-    if (DRAG_LAW) {
-        /* Rabets 2014: anisotropy falls with speed, v in um/s */
-        float v = fabsf(b->speed) * 1000.0f;
-        if (v < 1.0f) v = 1.0f;
-        ratio = DRAG_ALPHA_RATIO * powf(v, DRAG_GAMMA_DIFF);
-        if (ratio < DRAG_RATIO_MIN) ratio = DRAG_RATIO_MIN;
-        if (ratio > DRAG_RATIO_MAX) ratio = DRAG_RATIO_MAX;
-    }
-    const float c_n = DRAG_T * ratio;
+    const float c_n = DRAG_T * DRAG_RATIO;
     /* previous shape carried forward into the frame the body has rotated
        into, the difference is then pure bending */
     float c = cosf(b->last_drot), s = sinf(b->last_drot);
