@@ -3,9 +3,9 @@ message: "petri, a falsifiable test bench for connectome to behavior hypotheses 
 title: "petri"
 authors:
   - alias: esnond
-version: 1.0.1
-doi: 10.5281/zenodo.PLACEHOLDER-FILL-AT-RELEASE
-date-released: 2026-10-29
+version: "prerelease"
+doi: 10.5281/zenodo.25855179
+date-released: 2027-01-01
 license: MIT
 repository-code: "https://github.com/esnond/petri"
 abstract: >-

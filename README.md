@@ -3,6 +3,7 @@
 [![ci](https://github.com/esnond/petri/actions/workflows/ci.yml/badge.svg)](https://github.com/esnond/petri/actions/workflows/ci.yml)
 ![язык](https://img.shields.io/badge/язык-c99-blue)
 ![код](https://img.shields.io/badge/код-MIT-green)
+[![doi](https://zenodo.org/badge/DOI/10.5281/zenodo.25855179.svg)](https://doi.org/10.5281/zenodo.25855179)
 ![данные](https://img.shields.io/badge/данные-CC%20BY%204.0-lightgreen)
 [![ии](https://img.shields.io/badge/сделано%20при%20участии%20ИИ-декларация%20открыта-red)](docs/ai.md)
 
