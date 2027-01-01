@@ -1439,3 +1439,18 @@ synapses marked inhibitory (sign -1) in the varshney connectome, 300 s
 seed 1: ava mean 0.989, min 0.934, delta at reversal +0.003; avb +0.000,
 aib +0.003; 27 reversal episodes. the saturation of ava does not come
 from those synapses: falsified as stated.
+
+## rabets drag probe, 2027-01-01, not adopted
+
+steep power law drag from rabets 2014 (ratio = 20 v^-0.27, clamped
+1.5..40, bend gain 17.5, other constants at the release values) was
+put on the release candidate and measured on ten seeds, 300 s:
+net 0.291 +/- 0.004, amp 3.229 +/- 0.005, period 0.831 +/- 0.001,
+perimeter 0.188 +/- 0.030 (10 of 10 under 0.3), ablation 0.093 +/-
+0.001, but node 0.355 +/- 0.001, traveling 0.675 +/- 0.035 and
+wavelength 1.20 body lengths against 0.95 in the released calibration.
+the rim stay closes, the amplitude envelope sits on the node 0.35 floor
+(slope and residual stay clean in every window: 0.218 and 0.33) and the
+wavelength moves away from the worm. the probe is not adopted: src and
+results are restored to the tag prerelease (linear drag ratio 20, bend
+gain 12) and the hypothesis is recorded here as open.
