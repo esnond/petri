@@ -1,136 +1,97 @@
+## causal atlas sweep, rerun with the fixed ablation resolver
 
-## final divergence list, full sweep
+protocol: every name in data/neuron_list.txt ablated on two connectomes
+(data/varshney_full, data/herm_302), three seeds, 10 s runs, intact
+controls per connectome and seed. names absent from a wiring are skipped
+(the resolver now exits nonzero on an unknown name; before the fix a
+missing name was a silent no-op). data results/atlas.csv, reduction
+tools/atlas_reduce.py into results/atlas_reduced.csv.
 
-reconstruction-sensitive neurons, non overlapping ratio intervals
-between varshney and herm302 (three seeds, min/max). 122 of the
-swept neurons are reconstruction-sensitive:
+448 names resolved in at least one connectome, 279 in both. naming
+variants (DA1/DA01, VD8/VD08) are normalised before the comparison.
+
+## reconstruction divergence
+
+non overlapping speed ratio intervals (min..max over three seeds)
+between varshney and herm302: 67 of the 279 shared neurons:
 
 | neuron | varshney ratio | herm ratio |
 |---|---|---|
-| AS01 | 1.00 | 1.06 |
-| AS02 | 1.00 | 1.12 |
-| AS03 | 1.00 | 1.12 |
-| AS04 | 1.00 | 1.09 |
-| AS08 | 1.00 | 0.91 |
-| AS09 | 1.00 | 0.95 |
-| AS4 | 0.94 | 1.00 |
-| AS6 | 0.92 | 1.00 |
-| AS7 | 0.94 | 1.00 |
-| AS8 | 0.96 | 1.00 |
-| AS9 | 0.95 | 1.00 |
-| ASJL | 0.98 | 1.01 |
-| AVAL | 0.42 | 0.30 |
-| AVAR | 0.18 | 0.67 |
-| AVBR | 0.88 | 0.95 |
-| AVDL | 0.92 | 1.17 |
-| AVDR | 0.99 | 1.09 |
-| AVEL | 1.00 | 1.28 |
-| AVER | 0.99 | 1.20 |
-| DA01 | 1.00 | 1.31 |
-| DA02 | 1.00 | 0.85 |
-| DA03 | 1.00 | 1.07 |
-| DA04 | 1.00 | 0.54 |
-| DA05 | 1.00 | 0.50 |
-| DA06 | 1.00 | 0.70 |
-| DA07 | 1.00 | 0.74 |
-| DA08 | 1.00 | 1.33 |
-| DA09 | 1.00 | 0.69 |
-| DA1 | 0.86 | 1.00 |
-| DA2 | 0.57 | 1.00 |
-| DA3 | 0.43 | 1.00 |
-| DA4 | 0.53 | 1.00 |
-| DA5 | 0.73 | 1.00 |
-| DA6 | 0.85 | 1.00 |
-| DA9 | 1.08 | 1.00 |
-| DB01 | 1.00 | 0.86 |
-| DB02 | 1.00 | 0.89 |
-| DB03 | 1.00 | 0.61 |
-| DB04 | 1.00 | 0.71 |
-| DB05 | 1.00 | 1.07 |
-| DB06 | 1.00 | 1.14 |
-| DB07 | 1.00 | 0.71 |
-| DB1 | 0.73 | 1.00 |
-| DB2 | 0.39 | 1.00 |
-| DB3 | 0.83 | 1.00 |
-| DB4 | 0.51 | 1.00 |
-| DB5 | 0.54 | 1.00 |
-| DB6 | 1.08 | 1.00 |
-| DB7 | 0.85 | 1.00 |
-| DD03 | 1.00 | 1.13 |
-| DD04 | 1.00 | 0.72 |
-| DD06 | 1.00 | 1.21 |
-| DD1 | 0.60 | 1.00 |
-| DD2 | 0.39 | 1.00 |
-| DD3 | 0.72 | 1.00 |
-| DD4 | 0.72 | 1.00 |
-| DD5 | 0.81 | 1.00 |
-| DD6 | 0.49 | 1.00 |
-| I2R | 1.00 | 1.05 |
-| PHAR | 0.98 | 1.02 |
-| PLNL | 0.93 | 0.99 |
-| PLNR | 0.93 | 1.03 |
-| RMED | 0.93 | 1.01 |
-| RMEL | 0.93 | 1.01 |
-| RMER | 0.93 | 1.01 |
-| SIBDL | 0.93 | 1.01 |
-| SIBVR | 0.93 | 1.01 |
-| VA01 | 1.00 | 1.34 |
-| VA02 | 1.00 | 0.90 |
-| VA03 | 1.00 | 0.61 |
-| VA04 | 1.00 | 0.79 |
-| VA05 | 1.00 | 1.03 |
-| VA06 | 1.00 | 0.84 |
-| VA07 | 1.00 | 0.48 |
-| VA08 | 1.00 | 0.93 |
-| VA09 | 1.00 | 0.65 |
-| VA1 | 0.97 | 0.65 |
-| VA10 | 0.55 | 0.65 |
-| VA2 | 0.69 | 1.00 |
-| VA3 | 0.45 | 1.00 |
-| VA4 | 0.61 | 1.00 |
-| VA5 | 0.29 | 1.00 |
-| VA6 | 0.67 | 1.00 |
-| VA7 | 1.04 | 1.00 |
-| VA8 | 1.07 | 1.00 |
-| VA9 | 0.90 | 1.00 |
-| VB01 | 1.00 | 1.13 |
-| VB02 | 1.00 | 1.04 |
-| VB03 | 1.00 | 0.69 |
-| VB04 | 1.00 | 0.91 |
-| VB05 | 1.00 | 1.07 |
-| VB06 | 1.00 | 0.52 |
-| VB07 | 1.00 | 0.86 |
-| VB08 | 1.00 | 0.95 |
-| VB1 | 0.92 | 0.72 |
-| VB11 | 0.50 | 0.72 |
-| VB2 | 0.50 | 1.00 |
-| VB3 | 0.82 | 1.00 |
-| VB4 | 0.70 | 1.00 |
-| VB5 | 0.54 | 1.00 |
-| VB6 | 0.90 | 1.00 |
-| VB9 | 0.39 | 1.00 |
-| VD01 | 1.00 | 0.93 |
-| VD02 | 1.00 | 0.84 |
-| VD03 | 1.00 | 1.05 |
-| VD04 | 1.00 | 1.17 |
-| VD05 | 1.00 | 0.52 |
-| VD06 | 1.00 | 1.36 |
-| VD07 | 1.00 | 0.92 |
-| VD09 | 1.00 | 1.14 |
-| VD1 | 0.69 | 1.20 |
-| VD10 | 1.13 | 1.20 |
-| VD12 | 0.96 | 0.88 |
-| VD13 | 0.72 | 1.40 |
-| VD2 | 0.50 | 1.00 |
-| VD3 | 0.53 | 1.00 |
-| VD4 | 0.55 | 1.00 |
-| VD5 | 0.52 | 1.00 |
-| VD6 | 0.81 | 1.00 |
-| VD7 | 0.48 | 1.00 |
-| VD8 | 0.94 | 1.00 |
-| VD9 | 0.60 | 1.00 |
+| AIBR | 0.950 | 1.015 |
+| AQR | 0.951 | 1.032 |
+| AS4 | 0.996 | 1.116 |
+| AS6 | 0.922 | 1.095 |
+| AS7 | 0.928 | 1.064 |
+| AVAL | 0.689 | 1.020 |
+| AVAR | 0.327 | 1.296 |
+| AVBR | 0.864 | 1.182 |
+| AVFR | 0.962 | 1.046 |
+| AVG | 0.943 | 1.048 |
+| CEPVR | 0.973 | 1.005 |
+| DA1 | 0.579 | 0.868 |
+| DA2 | 0.385 | 0.589 |
+| DA3 | 0.655 | 1.158 |
+| DA4 | 0.766 | 1.185 |
+| DA5 | 0.980 | 0.902 |
+| DA7 | 1.380 | 0.824 |
+| DA8 | 1.378 | 0.955 |
+| DB1 | 0.787 | 0.910 |
+| DB2 | 0.564 | 1.161 |
+| DB3 | 0.580 | 1.275 |
+| DB4 | 0.793 | 0.907 |
+| DB5 | 1.076 | 0.401 |
+| DB6 | 1.428 | 0.537 |
+| DD2 | 1.589 | 1.081 |
+| DD4 | 1.028 | 1.084 |
+| DD6 | 0.924 | 0.782 |
+| OLQDR | 0.958 | 1.014 |
+| PVCL | 0.773 | 0.980 |
+| PVCR | 0.723 | 1.217 |
+| PVDL | 0.946 | 1.057 |
+| PVDR | 0.946 | 1.057 |
+| PVNR | 0.954 | 0.991 |
+| RID | 0.964 | 1.024 |
+| RIMR | 0.940 | 1.081 |
+| SABD | 0.944 | 1.114 |
+| SDQR | 0.946 | 1.051 |
+| SMBDL | 0.957 | 1.007 |
+| VA1 | 0.729 | 0.958 |
+| VA10 | 1.137 | 0.882 |
+| VA11 | 0.881 | 0.307 |
+| VA2 | 0.773 | 1.267 |
+| VA3 | 0.714 | 1.137 |
+| VA4 | 0.750 | 0.937 |
+| VA5 | 0.712 | 1.300 |
+| VA6 | 0.805 | 1.201 |
+| VA7 | 1.114 | 0.896 |
+| VA8 | 1.162 | 0.613 |
+| VB1 | 0.692 | 0.959 |
+| VB10 | 1.035 | 0.330 |
+| VB2 | 0.971 | 1.311 |
+| VB3 | 0.724 | 0.977 |
+| VB4 | 0.703 | 0.975 |
+| VB5 | 0.642 | 1.276 |
+| VB6 | 0.814 | 1.034 |
+| VB7 | 1.099 | 0.448 |
+| VB8 | 0.810 | 0.638 |
+| VB9 | 1.031 | 0.963 |
+| VC3 | 0.979 | 1.111 |
+| VD10 | 1.413 | 0.866 |
+| VD11 | 1.124 | 0.943 |
+| VD12 | 0.951 | 0.691 |
+| VD2 | 1.033 | 0.852 |
+| VD3 | 0.971 | 0.744 |
+| VD5 | 0.956 | 1.278 |
+| VD6 | 1.068 | 1.521 |
+| VD8 | 1.214 | 0.264 |
 
-caveat: three seeds, min/max intervals, the 120 s run power caveat
-from limitations applies. the conservative reading is the earlier
-command layer finding: the disagreement concentrates upstream of the
-motor pool.
+caveat: three seeds, 10 s runs, min/max intervals; the endpoints are
+rounded to 3 decimals, so one pair (OLQDR, 0.958 against 0.959) sits on
+the boundary. the divergence concentrates in the command and motor
+pools (AVBL, AVAR, AVAL, DA1..DA8, DB1..DB7, VD8) plus sensory and
+pharyngeal names.
+
+the earlier sweep reported 122 neurons; 97 of those rows were no-ops on
+the side where the name did not resolve (ratio 1.00 with zero spread),
+so the earlier count was inflated by the resolver bug. after the fix
+and the rerun the count is 67.

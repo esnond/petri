@@ -43,7 +43,13 @@ for conn in data/varshney_full.csv data/herm_302.csv; do
     while read -r neuron; do
         [ -n "$neuron" ] || continue
         for s in ${ATLAS_SEEDS:-1 2 3}; do
-            ./petri --headless --connectome "$conn" -d "$DUR" --seed "$s" -a "$neuron" 2>/dev/null > /tmp/atlas_run.csv
+            # the neuron list covers both connectomes; a name that is
+            # absent from this wiring is skipped (the ablation resolver
+            # now exits nonzero on an unknown name)
+            if ! ./petri --headless --connectome "$conn" -d "$DUR" --seed "$s" \
+                    -a "$neuron" 2>/dev/null > /tmp/atlas_run.csv; then
+                continue
+            fi
             echo "$neuron,$cn,$s$(row /tmp/atlas_run.csv "$s" "$cn")" >> "$OUT"
         done
     done < data/neuron_list.txt

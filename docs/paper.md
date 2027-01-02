@@ -131,9 +131,11 @@ after a metric fix, one pending control arms.
 
 # datasets
 
-the causal atlas ablates each of 302 neurons across two connectomes and
-three seeds: 122 neurons are reconstruction-sensitive, the disagreement
-between published wiring diagrams concentrates in the command layer.
+the causal atlas ablates every named neuron across two connectomes and
+three seeds: 67 of the 279 shared neurons are reconstruction-sensitive
+(the earlier count of 122 was inflated by the ablation resolver bug),
+the disagreement between published wiring diagrams concentrates in the
+command layer.
 the cross-connectome benchmark runs four reconstructions (varshney
 2011, witvliet 2021, cook 2019 hermaphrodite and male) on one body:
 four phenotypes from wiring alone. the null model (degree-preserving

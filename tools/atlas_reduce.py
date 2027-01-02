@@ -2,7 +2,12 @@
 # atlas reducer: per neuron per connectome, median metrics over seeds,
 # ratio to the intact control, reconstruction divergence flag when the
 # two connectomes disagree beyond both of their spreads
-import csv, statistics, sys
+import csv, re, statistics, sys
+
+
+def norm(name):
+    # two naming schemes in the source lists: DA1 == DA01, VD8 == VD08
+    return re.sub(r"(?<=\D)0+(?=\d)", "", name)
 
 # the shipped atlas.csv has a header row column drift and some null byte
 # rows from a concurrent rebuild crash; parse positionally from the end,
@@ -24,7 +29,7 @@ for line in open("results/atlas.csv", errors="replace"):
     if f[0] == "intact":
         ctl.setdefault(conn, {})[seed] = spd
     else:
-        recs.append((f[0], conn, seed, spd))
+        recs.append((norm(f[0]), conn, seed, spd))
 out = []
 by = {}
 for neuron, conn, seed, spd in recs:
@@ -55,6 +60,7 @@ top = sorted(out, key=lambda x: x[2])[:20]
 print("top 20 slowest-down (neuron, connectome, spd ratio median):")
 for t in top:
     print("  %s %s %.3f" % (t[0], t[1], t[2]))
+VK, HK = "data/varshney_full", "data/herm_302"
 print("divergent pairs:", sum(1 for n, p in seen.items() if len(p) == 2 and
-      (p.get('varshney_full') and p.get('herm_302') and
-       (p['varshney_full'][2] < p['herm_302'][1] or p['herm_302'][2] < p['varshney_full'][1]))))
+      (p.get(VK) and p.get(HK) and
+       (p[VK][2] < p[HK][1] or p[HK][2] < p[VK][1]))))
