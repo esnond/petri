@@ -1,7 +1,10 @@
 # open questions
 
-two measured disagreements between petri (a deterministic c. elegans
-locomotion model) and worm data. numbers, how they were measured and
+three measured disagreements between petri (a deterministic c. elegans
+locomotion model) and worm data: the model is faster than all five
+open worm recordings, the wavelength is 1.5x long, and the reversal
+command sequence is absent (the forward fraction, 0.09..0.12 against
+0.86, is recorded in docs/validation.md). numbers, how they were measured and
 what was already tried are below. nobody has to trust the model: the
 point is whether the reasoning or the measurements are wrong.
 
@@ -13,7 +16,7 @@ point is whether the reasoning or the measurements are wrong.
 | bends along the body | 3 | 2 |
 | period | n/a | 0.921 s |
 | curvature amplitude | n/a | 2.07 1/mm |
-| net crawl | 0.13..0.24 mm/s | 0.257 mm/s |
+| net crawl | 0.13..0.24 mm/s | 0.257 mm/s (net), 0.324 mean abs: above the range |
 
 the model: 24 segments, curvature dynamics with local relaxation
 (tau_b 220 ms, G 12, kappa 20), proprioceptive drive as a contrast of
