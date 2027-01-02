@@ -12,9 +12,10 @@ import wave_arbiter
 ROOT = os.path.dirname(HERE)
 BIN = os.path.join(ROOT, "petri")
 CONN = os.path.join(ROOT, "data", "varshney_full.csv")
-OUT = os.path.join(ROOT, "results", "v12_battery.csv")
-SEEDS = range(1, 11)
-DUR = 300
+OUT = os.environ.get("PETRI_OUT",
+                      os.path.join(ROOT, "results", "v12_battery.csv"))
+SEEDS = range(1, int(os.environ.get("PETRI_SEEDS", "10")) + 1)
+DUR = int(os.environ.get("PETRI_DUR", "300"))
 CFLAGS_DBG = ("-std=c99 -Wall -Wextra -pedantic -O2 -ffp-contract=off "
               "-DCE_LOOP_DEBUG")
 

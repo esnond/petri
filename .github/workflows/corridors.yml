@@ -1,0 +1,19 @@
+# slow corridor gate: the published phenotype (net, amp, period, node,
+# traveling, ablation) must hold on three seeds, 300 s. separate from
+# the fast ci so a change that breaks the gait is visible in the checks
+# tab without slowing every push.
+name: corridors
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  corridors:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: build and run the corridor gate
+        env:
+          PETRI_SEEDS: "3"
+          PETRI_DUR: "300"
+        run: python3 tools/corridor_gate.py
