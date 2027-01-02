@@ -6,7 +6,7 @@ measured with the frozen csv contract, 10 hz samples
 
 | metric | model | literature | source | verdict |
 |---|---|---|---|---|
-| speed_off_food_mm_s | 0.304 | 0.10..0.40 | yemini 2013 behavioral database, roaming state | match |
+| speed_off_food_mm_s (net, 10 s chord) | 0.304 | 0.10..0.40 | yemini 2013 behavioral database, roaming state | match against the broad band; above the five measured recordings, see below |
 | bend_frequency_hz | 1.095 | 0.50..1.50 | wen 2012 proprioceptive coupling study, crawling on agar | match |
 | body_length_mm | 1.000 | 0.90..1.20 | model constant, not csv measurable | match |
 | reversal_duration_s | 0.600 | 0.50..2.50 | rankin and broster 1992, tap response | match |
@@ -14,7 +14,9 @@ measured with the frozen csv contract, 10 hz samples
 
 diagnostics not in the literature table: net 17.57 mm, tail static bias -0.10 1/mm
 
-5 match, 0 mismatch
+5 match against the broad literature bands, 0 mismatch at this level.
+against the five measured yemini recordings (midbody speed 0.131..0.240
+mm/s) the model is above the range, the honest verdict is MISMATCH.
 ## external datasets, 2026-12-31
 
 ### yemini 2013 protocol, open worm movement database
@@ -25,11 +27,11 @@ h5py venv).
 
 | quantity | worm | model | verdict |
 |---|---|---|---|
-| midbody speed | 0.221 mm/s (forward 0.232) | net 0.287 | match |
+| midbody speed | 0.221 mm/s (forward 0.232) | net 0.304, mean abs 0.338 | MISMATCH, model 1.4x above (this record, results/v2record_s1.csv) |
 | wavelength | 0.62 body lengths | 0.95 | MISMATCH, model 1.5x long |
 | max amplitude | 170.6 tierpsy units | curvature 2.16 1/mm | not comparable directly |
-| bend count | 3.0 | not measured | n/a |
-| forward fraction | 0.86 | not measured | n/a |
+| bend count | 3.0 | 2.0 (curvature zero crossings along the body, median, seed 1 300 s) | MISMATCH, model 1 bend fewer |
+| forward fraction | 0.86 | 0.09 (seed 1 300 s), 0.12 (this record) | MISMATCH, the model spends most of the run with negative signed speed (backward) |
 
 five recordings from the same database (one CB4856 and four N2, tierpsy
 features, 900 s each):
@@ -70,6 +72,14 @@ reversal (ava up 0.41, aib up 0.14, avb down 0.08), the model command
 neurons are saturated (ava 0.99) and flat (+0.002). this is the known
 neural signature absence, now measured on the dataset rather than read
 from the paper.
+
+note on the alignment: the model signed speed is negative (backward) for
+0.77..0.91 of the run (forward fraction 0.09..0.12 against 0.86 in the
+worm), so the engine reversal detector (signed speed below -0.02 for at
+least 0.5 s) marks the dominant backward state rather than a brief
+reversal. the kato onsets are taken from that detector, as the engine
+counts them. a forward-dominant regime is not reached by the released
+calibration; recorded here as open.
 
 reversal episodes in the model are counted like the engine counts them
 (velocity below -0.02 for at least 0.5 s), 88 episodes in 300 s.

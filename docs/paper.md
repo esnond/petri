@@ -42,28 +42,29 @@ open and registered: rim stay (perimeter 0.603), modulators frozen
 (restored with a retuned serotonin gate passes at 120 s, nets 0.334
 over 300 s), the contrast field is an assumption (boyle sums the signed
 stretch), the latch threshold is per dataset (builtin 0.5, male 0.75).
-the metric history is in docs/errata.md (nine entries: a speed meter
+the metric history is in docs/errata.md (ten entries: a speed meter
 that counted oscillation, a period meter that read a harmonic, an
 arbiter band below the true gait, a snapshot aliasing trap).
 
 # external validation
 
-two datasets, two disagreements, both registered:
+two datasets, three disagreements, all registered:
 
 | quantity | worm | model | verdict |
 |---|---|---|---|
-| speed, OpenWorm movement database (5 recordings, tierpsy) | 0.13..0.24 mm/s | 0.257 | match |
+| speed, OpenWorm movement database (5 recordings, tierpsy) | 0.13..0.24 mm/s | net 0.257, mean abs 0.324 | above the range, MISMATCH |
 | wavelength | 0.59..0.62 body lengths (3 bends) | 0.95 (2 bends) | MISMATCH 1.5x |
 | command sequence at spontaneous reversal, kato 2015 WT_NoStim | ava +0.407, aib +0.141, avb -0.077 | +0.002, +0.002, +0.001 | MISMATCH |
 
-the model reproduces the kinematic corridors and the paper-level
-literature table (five of five), and disagrees with the animal on the
-wavelength and on the neural signature. both disagreements survived
-parameter sweeps and mechanism probes (sixteen constant probes and five
-mechanism classes: gain, velocity term, stiffness profile, rate
-threshold latch, delayed suppression wave, plus a command adaptation
-current). the negative record is public in docs/hypotheses.md and
-docs/defects.md.
+the model reproduces the internal kinematic corridors and the
+paper-level literature table (five of five), and disagrees with the
+animal on speed (faster than all five recordings), on the wavelength
+(1.5x long) and on the neural signature (absent). all three disagreements
+survived parameter sweeps and mechanism probes (sixteen constant probes
+and five mechanism classes: gain, velocity term, stiffness profile,
+rate threshold latch, delayed suppression wave, plus a command
+adaptation current). the negative record is public in docs/hypotheses.md
+and docs/defects.md.
 
 # summary
 

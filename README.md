@@ -278,16 +278,16 @@ envelope 0.398, 100 percent traveling windows. how it is reached:
 
 | quantity | worm | model | verdict |
 |---|---|---|---|
-| speed, OpenWorm movement database (5 recordings, tierpsy) | 0.13..0.24 mm/s | 0.257 | match |
+| speed, OpenWorm movement database (5 recordings, tierpsy) | 0.13..0.24 mm/s | net 0.257, mean abs 0.324 | above the range, MISMATCH |
 | wavelength | 0.59..0.62 body lengths, 3 bends | 0.95, 2 bends | MISMATCH 1.5x |
 | command sequence at reversal, kato 2015 WT_NoStim | ava +0.407, aib +0.141, avb -0.077 | +0.002, +0.002, +0.001 | MISMATCH |
 
-both disagreements survived sixteen parameter probes and five mechanism
-classes. the negative record: docs/hypotheses.md.
+all three disagreements survived sixteen parameter probes and five
+mechanism classes. the negative record: docs/hypotheses.md.
 
 ### what is honestly not achieved
 
-- perimeter 0.837 (diagnostic): the animal stays in the rim band in
+- perimeter 0.603 (diagnostic): the animal stays in the rim band in
   the spatial contrast family; real c. elegans thigmotaxis is real
   [uncertain: exact border occupancy numbers for the 24x16 mm arena],
   but the rim escape in this mode is open (docs/defects.md);
@@ -296,7 +296,10 @@ classes. the negative record: docs/hypotheses.md.
   over 300 s, just above the corridor (docs/defects.md);
 - the contrast field is an assumption, boyle 2012 sums the signed
   stretch field;
-- one seed sits on the net ceiling 0.306 against 0.30;
+- the model runs with negative signed speed (backward) most of the
+  run: forward fraction 0.09..0.12 against 0.86 in the worm, the
+  reversal-aligned neural comparison is therefore taken on the
+  dominant backward state (docs/validation.md);
 - the v1.2 scientific divergences stay open and recorded: mutant
   screen 1 matched / 8 mismatched, p-005 flip, habituation flat,
   robustness 1 of 20, neural command sequence absent;
@@ -372,10 +375,10 @@ assistant does, what it does not do and what went wrong.
 |---|---|---|---|
 | 0 | ci, run_all.sh, frozen csv contract, results/ | make test green, one command reproduction | done |
 | 1 | calibration sweep to the target phenotype vector | t1 gates pass on 8 of 10 seeds | done: 10 of 10 seeds in the literature band, see docs/validation.md |
-| 2 | literature validation table (yemini 2013, wen 2012, kunert 2017) | validate.py emits match and mismatch rows | done: 5 match 0 mismatch, plus the ablation table with a live divergence |
+| 2 | literature validation table (yemini 2013, wen 2012, kunert 2017) | validate.py emits match and mismatch rows | done: 5 match against the broad bands; the five measured recordings disagree on speed, see docs/validation.md |
 | 3 | flagship: ablation matrix, proprioceptive gain sweep, tap habituation fit, cross connectome a/b/c | figures in results/ | done: cross connectome table live, ablation divergence documented |
 | 4 | associative conditioning protocol | paired vs control preference curve | protocol done, honest null: ci 0.000 all arms |
-| 5 | methods draft, benchmark note, zenodo doi, CITATION.cff | citable v1.0 | drafts done, tagged v0.1.0, zenodo upload is manual |
+| 5 | methods draft, benchmark note, zenodo doi, CITATION.cff | citable v1.0 | drafts done, tagged prerelease, doi 10.5281/zenodo.25855179 |
 
 non goals, deliberately: 3d mechanics, spikes, python bindings, gui,
 openworm integration, new neuron classes, wasm. they would kill the
@@ -397,3 +400,9 @@ project is presented as one current state instead of a development log.
 commit hashes that appear in the documents refer to the pre-collapse
 history and are not resolvable in a fresh clone. the collapse did not
 change the tree itself.
+
+## licence
+
+code: mit, see LICENSE. connectome csv provenance and terms:
+DATA_LICENSES.md. external behavioural datasets (yemini, kato) are not
+redistributed here, see docs/validation.md.

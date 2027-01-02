@@ -662,7 +662,11 @@ and amplitude setting, fast ablation pathway, perimeter retune,
 period metric resolution. the wave gate is passed; the phenotype is
 not release quality.
 
-## v2 corridor conflict, 2026-12-30
+## v2 corridor conflict, 2026-12-30 (historical)
+
+historical: resolved later the same day by the contrast receptor field,
+see the next entry and docs/paper.md. the numbers below describe the
+pre-fix state.
 
 the traveling wave is real and the ablation sign is fixed, but the
 corridors do not settle on it. ten seeds, 300 s, h-v13.28 constants

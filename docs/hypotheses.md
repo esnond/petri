@@ -1316,7 +1316,11 @@ gives amp 3.40, net 0.254, node 0.04; gain 16 kappa 20 gives 3.24,
 0.08. the latch is the traveling enabler and the frequency stays near
 2 hz without it.
 
-## v2 battery record, 2026-12-30
+## v2 battery record, 2026-12-30 (historical)
+
+historical: superseded by the prerelease battery in docs/paper.md, kept
+as the record of the v2 corridor conflict. do not compare the 0.105
+numbers below with the released state.
 
 baseline h-v13.28 plus avb gate floor 0.3, ten seeds, 300 s: net
 0.105 +/- 0.004, amp 0.669 +/- 0.022, period 0.502 +/- 0.006,
