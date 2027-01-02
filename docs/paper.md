@@ -154,7 +154,7 @@ resume commands. none are hidden.
 # availability
 
 source code: https://github.com/esnond/petri
-doi: 10.5281/zenodo.25855179
+doi: 10.5281/zenodo.25855178
 license: mit
 documentation: docs/ in the repository
 reproducibility: sh run_all.sh regenerates every published number in

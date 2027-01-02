@@ -3,7 +3,7 @@
 [![ci](https://github.com/esnond/petri/actions/workflows/ci.yml/badge.svg)](https://github.com/esnond/petri/actions/workflows/ci.yml)
 ![язык](https://img.shields.io/badge/язык-c99-blue)
 ![код](https://img.shields.io/badge/код-MIT-green)
-[![doi](https://zenodo.org/badge/DOI/10.5281/zenodo.25855179.svg)](https://doi.org/10.5281/zenodo.25855179)
+[![doi](https://zenodo.org/badge/DOI/10.5281/zenodo.25855178.svg)](https://doi.org/10.5281/zenodo.25855178)
 ![данные](https://img.shields.io/badge/данные-CC%20BY%204.0-lightgreen)
 [![ии](https://img.shields.io/badge/сделано%20при%20участии%20ИИ-декларация%20открыта-red)](docs/ai.md)
 
@@ -378,7 +378,7 @@ assistant does, what it does not do and what went wrong.
 | 2 | literature validation table (yemini 2013, wen 2012, kunert 2017) | validate.py emits match and mismatch rows | done: 5 match against the broad bands; the five measured recordings disagree on speed, see docs/validation.md |
 | 3 | flagship: ablation matrix, proprioceptive gain sweep, tap habituation fit, cross connectome a/b/c | figures in results/ | done: cross connectome table live, ablation divergence documented |
 | 4 | associative conditioning protocol | paired vs control preference curve | protocol done, honest null: ci 0.000 all arms |
-| 5 | methods draft, benchmark note, zenodo doi, CITATION.cff | citable v1.0 | drafts done, tagged prerelease, doi 10.5281/zenodo.25855179 |
+| 5 | methods draft, benchmark note, zenodo doi, CITATION.cff | citable v1.0 | drafts done, tagged prerelease, doi 10.5281/zenodo.25855178 |
 
 non goals, deliberately: 3d mechanics, spikes, python bindings, gui,
 openworm integration, new neuron classes, wasm. they would kill the

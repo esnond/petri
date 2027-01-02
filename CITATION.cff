@@ -4,7 +4,7 @@ title: "petri"
 authors:
   - alias: esnond
 version: "prerelease"
-doi: 10.5281/zenodo.25855179
+doi: 10.5281/zenodo.25855178
 date-released: 2027-01-01
 license: MIT
 repository-code: "https://github.com/esnond/petri"
